@@ -1,113 +1,140 @@
 # Deep Learning Model Comparison Project Wiki
 
-## Dataset Description
+## Time Series Forecasting Datasets
 
-This project utilizes five distinct datasets across different domains for model training and testing. All datasets follow a fixed 70% training/30% testing split ratio. The validation set partitioning will be determined based on specific experimental requirements.
+This project focuses on comparing various deep learning models and baseline approaches for time series forecasting across five distinct domains. All datasets follow a fixed 70% training/30% testing split ratio. The validation set partitioning will be determined based on specific experimental requirements.
 
-### 1. Finance Dataset
+### 1. Finance Time Series Dataset
 
 **Data Source:** Bloomberg Terminal, Yahoo Finance API, CRSP Database
 
-**Data Type:** Time series, structured data
+**Data Type:** Univariate and multivariate time series
 
-**Dataset Content:** Stock market data including price information (open, high, low, close), trading volume, market capitalization, P/E ratios, dividend yields, and various technical indicators (e.g., MA, MACD, RSI) for major indices and individual stocks.
+**Dataset Content:** Financial market data including daily stock prices, trading volumes, market indices (S&P 500, NASDAQ, FTSE, Nikkei), forex rates, and commodity prices with corresponding technical indicators.
 
-**Time Span and Frequency:** January 2010 to December 2023, daily data
+**Time Span and Frequency:** January 2010 to December 2023, daily data (trading days)
 
-**Prediction Time Horizon:** 1-day, 5-day, and 20-day future price movements and volatility
+**Prediction Time Horizon:** 1-day, 5-day, and 20-day ahead forecasts of closing prices and volatility
 
 **Partition Method:**
 - Training set: 2010-01-01 to 2020-12-31 (approximately 70%)
 - Test set: 2021-01-01 to 2023-12-31 (approximately 30%)
 - Validation set: To be determined
 
-### 2. Retail Dataset
+### 2. Retail Time Series Dataset
 
-**Data Source:** Internal retail database, public e-commerce datasets (Amazon reviews, Instacart)
+**Data Source:** Internal retail database, Amazon sales data, Walmart retail dataset
 
-**Data Type:** Time series + categorical data
+**Data Type:** Univariate and multivariate time series
 
-**Dataset Content:** Product categories, pricing information, sales volumes, promotional events, customer demographics, review counts, ratings, seasonal features, and inventory levels.
+**Dataset Content:** Daily/weekly sales volumes across multiple product categories, promotional information, price points, seasonal indicators, and inventory levels.
 
-**Time Span and Frequency:** January 2016 to December 2023, daily data
+**Time Span and Frequency:** January 2016 to December 2023, daily and weekly aggregated data
 
-**Prediction Time Horizon:** 7-day and 30-day sales volume forecasts
+**Prediction Time Horizon:** 7-day, 14-day, and 30-day ahead sales volume forecasts
 
 **Partition Method:**
 - Training set: 2016-01-01 to 2021-04-30 (approximately 70%)
 - Test set: 2021-05-01 to 2023-12-31 (approximately 30%)
 - Validation set: To be determined
 
-### 3. Climate Dataset
+### 3. Climate Time Series Dataset
 
-**Data Source:** NOAA Climate Data, European Centre for Medium-Range Weather Forecasts (ECMWF), WorldClim
+**Data Source:** NOAA Climate Data, European Centre for Medium-Range Weather Forecasts (ECMWF)
 
-**Data Type:** Time series, multivariate spatial-temporal data
+**Data Type:** Multivariate time series
 
-**Dataset Content:** Temperature, humidity, atmospheric pressure, wind speed, wind direction, precipitation, solar radiation, soil moisture, and derived climate indices.
+**Dataset Content:** Temperature, humidity, atmospheric pressure, wind speed, precipitation, solar radiation, and derived weather indices from multiple global monitoring stations.
 
-**Time Span and Frequency:** January 2000 to December 2023, hourly and daily data
+**Time Span and Frequency:** January 2000 to December 2023, hourly data aggregated to daily
 
-**Prediction Time Horizon:** 24-hour, 7-day, and seasonal climate variable forecasts
+**Prediction Time Horizon:** 1-day, 7-day, and 14-day ahead forecasts of temperature and precipitation
 
 **Partition Method:**
 - Training set: 2000-01-01 to 2016-12-31 (approximately 70%)
 - Test set: 2017-01-01 to 2023-12-31 (approximately 30%)
 - Validation set: To be determined
 
-### 4. Energy Dataset
+### 4. Energy Time Series Dataset
 
 **Data Source:** PJM Interconnection, EIA Open Data, ENTSO-E Transparency Platform
 
-**Data Type:** Time series, numerical data
+**Data Type:** Multivariate time series
 
-**Dataset Content:** Regional electricity load, power generation by source (renewables, thermal, nuclear), grid frequency, electricity prices, temperature, humidity, day type indicators (workday/holiday).
+**Dataset Content:** Hourly electricity load, power generation by source (renewables, thermal, nuclear), grid frequency, electricity prices, with corresponding weather features and calendar indicators.
 
 **Time Span and Frequency:** January 2015 to December 2023, hourly data
 
-**Prediction Time Horizon:** 24-hour and 7-day electricity load and price forecasts
+**Prediction Time Horizon:** 24-hour, 48-hour, and 168-hour (1-week) ahead electricity load and price forecasts
 
 **Partition Method:**
 - Training set: 2015-01-01 to 2021-06-30 (approximately 70%)
 - Test set: 2021-07-01 to 2023-12-31 (approximately 30%)
 - Validation set: To be determined
 
-### 5. Transportation Dataset
+### 5. Transportation Time Series Dataset
 
 **Data Source:** NYC Taxi & Limousine Commission, Uber Movement, Transportation Research Board
 
-**Data Type:** Time series + spatial data
+**Data Type:** Multivariate time series with spatial components
 
-**Dataset Content:** Traffic flow, travel times, vehicle counts, origin-destination matrices, trip duration, distance, fare information, weather conditions, and special event indicators.
+**Dataset Content:** Hourly traffic flow, travel times, ridership volumes, average speeds on key routes, with corresponding weather conditions and event indicators.
 
-**Time Span and Frequency:** January 2017 to December 2023, hourly and daily data
+**Time Span and Frequency:** January 2017 to December 2023, hourly data
 
-**Prediction Time Horizon:** 1-hour, 24-hour, and rush hour traffic conditions and demand forecasts
+**Prediction Time Horizon:** 1-hour, 6-hour, and 24-hour ahead traffic flow and travel time forecasts
 
 **Partition Method:**
 - Training set: 2017-01-01 to 2021-09-30 (approximately 70%)
 - Test set: 2021-10-01 to 2023-12-31 (approximately 30%)
 - Validation set: To be determined
 
-## Data Preprocessing Pipeline
+## Time Series Preprocessing Pipeline
 
-All datasets will undergo the following general preprocessing steps:
+All time series datasets will undergo the following specialized preprocessing steps:
 
-1. Missing value handling: Forward-fill, mean imputation, or model-based imputation depending on data characteristics
-2. Outlier detection and treatment: Based on IQR or Z-score methods
-3. Feature scaling: Min-Max or Z-score normalization based on model requirements
-4. Temporal feature extraction: Deriving year, month, day, weekday, hour features from timestamps
-5. Feature engineering: Domain-specific derived features for each dataset
-6. Data resampling: Handling consistency across different frequency data
-7. Dimensionality reduction: Where applicable for high-dimensional features
+1. Missing value handling: Forward-fill, interpolation, or specialized time series imputation methods
+2. Outlier detection and treatment: Based on IQR, Z-score, or time series decomposition methods
+3. Feature scaling: Min-Max or Z-score normalization with careful handling of temporal dependencies
+4. Temporal feature extraction: 
+   - Calendar features: year, month, day, weekday, hour, holiday indicators
+   - Cyclical encoding of time features using sine/cosine transformations
+   - Lag features of target variables (t-1, t-2, t-7, t-30, etc.)
+   - Rolling statistics (mean, std, min, max) over various windows
+5. Stationarity transformations: Differencing, log transformations, or other techniques as appropriate
+6. Data resampling: Ensuring consistent frequency across all time points
+7. Sequence preparation: Creating sliding windows of appropriate lengths for sequence-based models
 
-## Model Evaluation Metrics
+## Model Architecture Types
 
-The following evaluation metrics will be employed based on prediction task types:
+The project will compare the following types of models for time series forecasting:
 
-- Regression tasks: RMSE, MAE, MAPE, R²
-- Classification tasks: Accuracy, Precision, Recall, F1-score, AUC-ROC
-- Time series forecasting: RMSE, MAE, Directional accuracy
-- Probabilistic forecasting: Log-likelihood, Brier score
+1. **Baseline Models:**
+   - Statistical methods (ARIMA, ETS, SARIMA)
+   - Classical machine learning (Random Forest, XGBoost with time features)
 
-Note: Final evaluation will combine multiple metrics to comprehensively assess model performance. Statistical significance tests will be conducted to verify whether performance differences are significant.
+2. **Deep Learning Models:**
+   - Recurrent Neural Networks (LSTM, GRU)
+   - Temporal Convolutional Networks (TCN)
+   - Transformer-based models (Transformer, Informer)
+   - Hybrid models (CNN-LSTM, CNN-GRU)
+   - State-of-the-art architectures (N-BEATS, DeepAR, TFT)
+
+## Time Series Evaluation Metrics
+
+The following time series specific evaluation metrics will be employed:
+
+- **Error Metrics:** 
+  - Mean Absolute Error (MAE)
+  - Root Mean Square Error (RMSE)
+  - Mean Absolute Percentage Error (MAPE)
+  - Symmetric Mean Absolute Percentage Error (SMAPE)
+- **Scale-free Metrics:**
+  - Mean Absolute Scaled Error (MASE)
+  - R² and Adjusted R²
+- **Domain-specific Metrics:** 
+  - Directional accuracy (for financial forecasting)
+  - Peak prediction error (for energy and transportation)
+  - Weighted RMSE with higher penalties for specific conditions
+
+Note: We will perform statistical significance tests (Diebold-Mariano test) to verify whether performance differences between models are statistically significant.
