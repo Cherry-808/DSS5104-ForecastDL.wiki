@@ -23,20 +23,20 @@ This project focuses on comparing various deep learning models and baseline appr
 
 ### 2. Retail Time Series Dataset
 
-**Data Source:** Internal retail database, Amazon sales data, Walmart retail dataset
+**Data Source:** Walmart Retail Dataset (from M5 Forecast Accuracy Contest)
 
-**Data Type:** Univariate and multivariate time series
+**Data Type:** Hierarchical Multivariate Time Series
 
-**Dataset Content:** Daily/weekly sales volumes across multiple product categories, promotional information, price points, seasonal indicators, and inventory levels.
+**Data Set Content:** Daily sales volume, price information, promotions, special events, and holiday markers for 3 states (CA, TX, WI), 10 stores, 3 product categories (Food, Household Goods, Hobby Goods), and 7 departments totaling 30,490 products.
 
-**Time Span and Frequency:** January 2016 to December 2023, daily and weekly aggregated data
+**Time Horizon and Frequency:** daily sales data from January 29, 2011 to June 19, 2016 (~5.5 years)
 
-**Prediction Time Horizon:** 7-day, 14-day, and 30-day ahead sales volume forecasts
+**Forecast Timeframe:** 28-day rolling forecast window
 
 **Partition Method:**
-- Training set: 2016-01-01 to 2021-04-30 (approximately 70%)
-- Test set: 2021-05-01 to 2023-12-31 (approximately 30%)
-- Validation set: To be determined
+- Training Set: 2011-01-29 to 2016-04-24 (~1,913 days, 88% of data)
+- Validation Set: 2016-04-25 to 2016-05-22 (28 days, ~1.3% of data)
+- Test Set: 2016-05-23 to 2016-06-19 (28 days, ~1.3% data)
 
 ### 3. Climate Time Series Dataset
 
